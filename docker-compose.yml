@@ -1,0 +1,17 @@
+services:
+  sii-mcp-api:
+    build: .
+    container_name: sii-mcp-copilot
+    ports:
+      - "8000:8000"
+    environment:
+      - SII_DB_PATH=/app/data/sii_copilot.db
+      - LLM_PROVIDER=${LLM_PROVIDER:-heuristic}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - sii_copilot_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  sii_copilot_data:
